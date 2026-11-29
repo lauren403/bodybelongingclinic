@@ -209,6 +209,12 @@
   force = true
 
 [[redirects]]
+  from = "/adhd-coaching-perth.html"
+  to = "/adhd-coaching-perth"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/adhd-neurodivergent-support-perth.html"
   to = "/adhd-neurodivergent-support-perth"
   status = 301
