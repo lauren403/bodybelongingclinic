@@ -221,6 +221,12 @@
   force = true
 
 [[redirects]]
+  from = "/programs.html"
+  to = "/programs"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/child-therapy-mosman-park.html"
   to = "/child-therapy-mosman-park"
   status = 301
