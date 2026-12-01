@@ -221,6 +221,12 @@
   force = true
 
 [[redirects]]
+  from = "/child-therapy-mosman-park.html"
+  to = "/child-therapy-mosman-park"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/autism-arfid-eating-therapy-perth.html"
   to = "/autism-arfid-eating-therapy-perth"
   status = 301
