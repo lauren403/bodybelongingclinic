@@ -227,6 +227,12 @@
   force = true
 
 [[redirects]]
+  from = "/clinic-standards.html"
+  to = "/clinic-standards"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/programs.html"
   to = "/programs"
   status = 301
