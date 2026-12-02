@@ -452,3 +452,30 @@
   to = "/focused-adhd-sessions-thank-you"
   status = 301
   force = true
+
+# ---------------------------------------------------------------------------
+# Small tidy-ups from the 2 Dec 2026 Netlify error check
+# ---------------------------------------------------------------------------
+# iPhones and iPads ask for this older icon name before the one in the page
+# head. It was a 404 on every visit from those devices; serve the real icon.
+[[redirects]]
+  from = "/apple-touch-icon-precomposed.png"
+  to = "/apple-touch-icon.png"
+  status = 200
+  force = true
+
+# The publish directory is the repository root, so the form function's source
+# would otherwise be readable at /netlify/... It holds no secrets, but there is
+# no reason to serve it.
+[[redirects]]
+  from = "/netlify/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+# Lets Chrome prefetch a page privately when someone clicks through from Google
+# search, so it opens faster. No visitor data reaches the site from the proxy.
+[[headers]]
+  for = "/.well-known/traffic-advice"
+  [headers.values]
+    Content-Type = "application/trafficadvice+json"
