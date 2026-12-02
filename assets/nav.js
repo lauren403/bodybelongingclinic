@@ -71,3 +71,110 @@
     });
   }catch(e){}
 })();
+
+/* ─────────────────────────────────────────────────────────────
+   Visit counting — OPT-IN ONLY (added 2 Dec 2026, Lauren's call)
+   Nothing loads and no cookie is set until the visitor says yes.
+   The OAIC's June 2026 determinations found that a cookie banner
+   that tracks by default is not valid consent on health websites,
+   so this is a clear yes or no, with equal buttons, asked once,
+   and changeable any time from the footer ("Visit counting").
+   Google Analytics only: no advertising features, no Google
+   signals, no Meta pixel, no session recording. Query strings are
+   dropped except campaign (utm_) tags, so nothing typed into a
+   form or search can reach Google. Production domain only.
+   ───────────────────────────────────────────────────────────── */
+(function(){
+  var GA_ID = "G-EKE17QFG2S";
+  var KEY = "bbc-visit-counting";
+  if(!/(^|\.)bodybelongingclinic\.com\.au$/i.test(location.hostname)) return;
+
+  function getChoice(){ try{ return localStorage.getItem(KEY) || ""; }catch(e){ return ""; } }
+  function setChoice(v){ try{ localStorage.setItem(KEY, v); }catch(e){} }
+
+  function cleanLocation(){
+    var keep = [];
+    try{
+      new URLSearchParams(location.search).forEach(function(v,k){ if(/^utm_/i.test(k)) keep.push(encodeURIComponent(k)+"="+encodeURIComponent(v)); });
+    }catch(e){}
+    return location.origin + location.pathname + (keep.length ? "?" + keep.join("&") : "");
+  }
+
+  function load(){
+    if(window.__bbcGA) return; window.__bbcGA = 1;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ window.dataLayer.push(arguments); };
+    window.gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+    window.gtag("js", new Date());
+    window.gtag("config", GA_ID, {
+      page_location: cleanLocation(),
+      page_referrer: document.referrer ? document.referrer.split("?")[0] : "",
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    });
+    var s = document.createElement("script"); s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+    document.head.appendChild(s);
+  }
+
+  /* Button and link events: where people go, never what they type */
+  function track(name, params){ if(typeof window.gtag === "function" && window.__bbcGA){ try{ window.gtag("event", name, params || {}); }catch(e){} } }
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest("a[href]"); if(!a) return;
+    var h = a.getAttribute("href") || "";
+    if(h.indexOf("zandahealth.com") > -1) track("booking_click");
+    else if(h.indexOf("mailto:") === 0) track("email_click");
+    else if(h.indexOf("tel:") === 0) track("phone_click");
+    else if(h.indexOf("preview.mailerlite.io") > -1) track("sign_up", { method: "mailing_list" });
+  }, true);
+  document.addEventListener("submit", function(e){
+    var f = e.target, n = f && f.getAttribute && f.getAttribute("name");
+    if(n) track("form_submit", { form_name: n });
+  }, true);
+
+  function clearCookies(){
+    document.cookie.split(";").forEach(function(c){
+      var name = c.split("=")[0].trim();
+      if(/^_ga/.test(name)){
+        ["", "; domain=" + location.hostname, "; domain=." + location.hostname.replace(/^www\./, "")].forEach(function(d){
+          document.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/" + d;
+        });
+      }
+    });
+  }
+
+  var bar;
+  function showBar(){
+    if(!bar){
+      bar = document.createElement("div");
+      bar.className = "consent-bar"; bar.setAttribute("role", "dialog"); bar.setAttribute("aria-live", "polite"); bar.setAttribute("aria-label", "Visit counting");
+      bar.innerHTML = '<p class="consent-copy"><strong>May I count your visit?</strong> If you say yes, Google Analytics counts which pages are read and which buttons are used, so I can make this site easier to use. No advertising, and nothing you type into a form. You can change your mind at any time. <a href="/privacy#visit-counting">How it works</a></p>' +
+        '<div class="consent-actions"><button type="button" class="pill" data-choice="granted">Yes, that is fine</button><button type="button" class="pill" data-choice="denied">No, thank you</button></div>';
+      bar.addEventListener("click", function(e){
+        var b = e.target.closest && e.target.closest("button[data-choice]"); if(!b) return;
+        var v = b.getAttribute("data-choice"), was = getChoice();
+        setChoice(v); bar.hidden = true;
+        if(v === "granted") load();
+        else if(was === "granted"){ clearCookies(); location.reload(); }
+      });
+      document.body.appendChild(bar);
+    }
+    bar.hidden = false;
+  }
+
+  function addFooterLink(){
+    var foot = document.querySelector(".site-footer"); if(!foot || foot.querySelector(".visit-counting-link")) return;
+    var p = document.createElement("p"); p.className = "visit-counting-link";
+    var b = document.createElement("button"); b.type = "button"; b.textContent = "Visit counting: change my choice";
+    b.addEventListener("click", showBar);
+    p.appendChild(b); foot.appendChild(p);
+  }
+
+  function start(){
+    addFooterLink();
+    var c = getChoice();
+    if(c === "granted") load();
+    else if(c !== "denied") showBar();
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();

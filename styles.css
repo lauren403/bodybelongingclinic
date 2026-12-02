@@ -1059,3 +1059,11 @@ a.foot-line:hover{color:var(--copper-soft);opacity:1}
 .bkc-close{font-family:var(--serif,inherit);font-size:clamp(1.5rem,3vw,2rem);text-align:center;margin:2.6rem auto 0;max-width:24ch;line-height:1.2}
 :root[data-theme="dark"] #body-kin-country .p-card.bkc{border-top:5px solid var(--bkc)}
 :root[data-theme="dark"] .p-card.bkc-body{--bkc:#D96B42}:root[data-theme="dark"] .p-card.bkc-kin{--bkc:#B68265}:root[data-theme="dark"] .p-card.bkc-country{--bkc:#C98E2B}
+/* Visit counting (opt-in analytics), 2 Dec 2026: equal-weight buttons, footer link */
+.consent-bar .pill[data-choice]{background:transparent;color:var(--cream,#f5ecda);border:1px solid rgba(245,236,218,.55)}
+.consent-bar .pill[data-choice]:hover,.consent-bar .pill[data-choice]:focus-visible{background:rgba(245,236,218,.12)}
+.consent-bar .consent-copy strong{display:block;margin-bottom:.2rem}
+.site-footer .visit-counting-link{margin:1rem auto 0;text-align:center;max-width:1200px;padding:0 20px 1rem}
+.site-footer .visit-counting-link button{background:none;border:0;padding:.4rem;color:inherit;opacity:.8;font:inherit;font-size:.85rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.site-footer .visit-counting-link button:hover,.site-footer .visit-counting-link button:focus-visible{opacity:1}
+@media(max-width:760px){.consent-bar{bottom:84px}}

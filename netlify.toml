@@ -16,8 +16,9 @@
 # static site and cannot break rendering.
 #
 # Content-Security-Policy is deliberately set to REPORT-ONLY for now. It is
-# scoped to the third parties the site actually uses (MailerLite forms, Zanda booking, Instagram embeds). Analytics, Clarity and
-# the Meta pixel were removed on 25 Oct 2026: the site runs no trackers.
+# scoped to the third parties the site actually uses (MailerLite forms, Zanda booking, Instagram embeds). Clarity and
+# the Meta pixel were removed on 25 Oct 2026 and stay off. Google Analytics returned
+# on 2 Dec 2026 as opt-in only (assets/nav.js): nothing loads until a visitor says yes.
 # Verified against real traffic 20 Aug 2026. What the site actually loads:
 #   (Fonts are served from /assets/fonts since 29 Nov 2026, not Google.)
 #   clientportal.zandahealth.com                        (booking iframe)
@@ -42,8 +43,8 @@
       img-src 'self' data: https:; \
       style-src 'self' 'unsafe-inline'; \
       font-src 'self' data:; \
-      script-src 'self' 'unsafe-inline' https://preview.mailerlite.io; \
-      connect-src 'self' https://preview.mailerlite.io; \
+      script-src 'self' 'unsafe-inline' https://preview.mailerlite.io https://www.googletagmanager.com; \
+      connect-src 'self' https://preview.mailerlite.io https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; \
       frame-src https://clientportal.zandahealth.com https://www.instagram.com https://www.google.com"""
 
 # ---------------------------------------------------------------------------
