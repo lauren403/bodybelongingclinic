@@ -367,28 +367,30 @@
   force = true
 
 # ADHD Belonging was renamed "Bulk-billed ADHD sessions" on 23 Nov 2026 so it
-# no longer clashes with Body Belonging ADHD (the hub). Old links keep working.
+# no longer clashes with Body Belonging ADHD (the hub). Renamed again on
+# 2 Dec 2026 to "Focused ADHD sessions" (Medicare-rebated, not bulk billed).
+# Old links keep working, each straight to the new address (no chains).
 [[redirects]]
   from = "/adhd-belonging"
-  to = "/bulk-billed-adhd-sessions"
+  to = "/focused-adhd-sessions"
   status = 301
   force = true
 
 [[redirects]]
   from = "/adhd-belonging.html"
-  to = "/bulk-billed-adhd-sessions"
+  to = "/focused-adhd-sessions"
   status = 301
   force = true
 
 [[redirects]]
   from = "/adhd-belonging-thank-you"
-  to = "/bulk-billed-adhd-sessions-thank-you"
+  to = "/focused-adhd-sessions-thank-you"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/bulk-billed-adhd-sessions.html"
-  to = "/bulk-billed-adhd-sessions"
+  from = "/focused-adhd-sessions.html"
+  to = "/focused-adhd-sessions"
   status = 301
   force = true
 
@@ -432,3 +434,21 @@
     Content-Type = "application/rtf"
     Content-Disposition = "attachment; filename=\"body-belonging-gp-referral-template-bp-md.rtf\""
     Cache-Control = "public, max-age=86400"
+
+[[redirects]]
+  from = "/bulk-billed-adhd-sessions"
+  to = "/focused-adhd-sessions"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/bulk-billed-adhd-sessions.html"
+  to = "/focused-adhd-sessions"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/bulk-billed-adhd-sessions-thank-you"
+  to = "/focused-adhd-sessions-thank-you"
+  status = 301
+  force = true
