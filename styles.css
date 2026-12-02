@@ -1042,3 +1042,8 @@ a.foot-line:hover{color:var(--copper-soft);opacity:1}
 .inline-link{color:var(--copper-ink);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 .band.espresso .inline-link{color:var(--copper-soft)}
 :root[data-theme="dark"] .inline-link{color:var(--copper-soft)}
+
+/* Page credit: who wrote the page and when it last changed (E-E-A-T, 2 Dec 2026) */
+.band.page-credit{padding:0 0 clamp(28px,4vw,44px)}
+.band.page-credit .form-note{max-width:72ch;margin:0;border-top:1px solid rgba(94,47,23,.18);padding-top:1rem}
+:root[data-theme="dark"] .band.page-credit .form-note{border-top-color:rgba(255,255,255,.18)}
