@@ -1047,3 +1047,15 @@ a.foot-line:hover{color:var(--copper-soft);opacity:1}
 .band.page-credit{padding:0 0 clamp(28px,4vw,44px)}
 .band.page-credit .form-note{max-width:72ch;margin:0;border-top:1px solid rgba(94,47,23,.18);padding-top:1rem}
 :root[data-theme="dark"] .band.page-credit .form-note{border-top-color:rgba(255,255,255,.18)}
+
+/* Body, kin and Country section (child therapy page) */
+.bkc-mark{display:block;width:100%;max-width:300px;height:auto;margin:0 auto}
+.bkc-mark.on-dark{display:none}
+:root[data-theme="dark"] .bkc-mark.on-light{display:none}
+:root[data-theme="dark"] .bkc-mark.on-dark{display:block}
+.bkc-cap{text-align:center;font-size:.95rem;color:var(--muted);max-width:30ch;margin:1rem auto 0}
+.p-card.bkc{border-top:5px solid var(--bkc,#C04F22)}
+.p-card.bkc-body{--bkc:#C04F22}.p-card.bkc-kin{--bkc:#9B6649}.p-card.bkc-country{--bkc:#B36E07}
+.bkc-close{font-family:var(--serif,inherit);font-size:clamp(1.5rem,3vw,2rem);text-align:center;margin:2.6rem auto 0;max-width:24ch;line-height:1.2}
+:root[data-theme="dark"] #body-kin-country .p-card.bkc{border-top:5px solid var(--bkc)}
+:root[data-theme="dark"] .p-card.bkc-body{--bkc:#D96B42}:root[data-theme="dark"] .p-card.bkc-kin{--bkc:#B68265}:root[data-theme="dark"] .p-card.bkc-country{--bkc:#C98E2B}
