@@ -254,6 +254,12 @@
   force = true
 
 [[redirects]]
+  from = "/steady-and-together.html"
+  to = "/steady-and-together"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/arfid-support-western-suburbs-perth.html"
   to = "/arfid-support-western-suburbs-perth"
   status = 301
