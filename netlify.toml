@@ -236,6 +236,12 @@
   force = true
 
 [[redirects]]
+  from = "/outcomes-and-access.html"
+  to = "/outcomes-and-access"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/programs.html"
   to = "/programs"
   status = 301
